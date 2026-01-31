@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 8 - Unit 8: Traditions of Ethnic Groups</title>
+    <style>
+        :root {
+            --primary-blue: #AED6F1;
+            --primary-dark-blue: #2980B9;
+            --pastel-green: #A9DFBF;
+            --green-text: #196F3D;
+            --pastel-yellow: #F9E79F;
+            --bg-color: #F4F6F7;
+            --card-bg: #ffffff;
+            --text-color: #2C3E50;
+            --error-red: #E74C3C;
+            --success-green: #27AE60;
+            --border-radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #A9DFBF 0%, #AED6F1 100%);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-bottom: 20px;
+            border: 2px solid white;
+        }
+
+        h1 { margin: 0; color: #2C3E50; font-size: 1.8rem; text-transform: uppercase; }
+        h2 { margin: 5px 0 15px 0; color: #555; font-weight: 500; font-size: 1.1rem; }
+
+        .student-info {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .input-group {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 8px 20px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-group input {
+            border: none;
+            background: transparent;
+            border-bottom: 2px solid #555;
+            font-size: 1rem;
+            padding: 5px;
+            outline: none;
+            width: 180px;
+            margin-left: 10px;
+        }
+
+        /* PAGE NAVIGATION */
+        .page {
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.4s ease;
+        }
+        
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* SECTIONS */
+        section {
+            background: var(--card-bg);
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 6px solid var(--primary-dark-blue);
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-dark-blue);
+            margin-bottom: 15px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .instruction {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* READING PASSAGE BOX */
+        .reading-box {
+            background-color: #fdfefe;
+            border: 2px solid #d6eaf8;
+            border-radius: 10px;
+            padding: 20px;
+            line-height: 1.6;
+            font-size: 1.05rem;
+            color: #34495e;
+            margin-bottom: 25px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+        }
+        
+        .reading-title {
+            text-align: center;
+            font-weight: bold;
+            color: #2980b9;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        /* SECTION A: IMAGES */
+        .word-bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: #fff;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            justify-content: center;
+            border: 2px dashed var(--primary-dark-blue);
+        }
+
+        .draggable {
+            background: var(--primary-blue);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            border: 2px solid #3498DB;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .draggable.selected {
+            background-color: #2ECC71;
+            border-color: #27AE60;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 480px) { .gallery-grid { grid-template-columns: 1fr; } }
+
+        .gallery-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #ffffff;
+            padding: 10px;
+            border-radius: 15px;
+            border: 1px solid #ddd;
+        }
+
+        .img-placeholder {
+            width: 100%;
+            aspect-ratio: 1/1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .img-placeholder svg { width: 70%; height: 70%; filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.1)); }
+
+        .dropzone {
+            width: 100%; min-height: 40px; background: #f8f9fa;
+            border: 2px dashed #ccc; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; margin-top: auto;
+        }
+
+        /* MATCHING & MCQ */
+        .match-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px; margin-bottom: 8px; background: #fff;
+            border: 1px solid #eee; border-radius: 8px;
+        }
+
+        .match-select {
+            padding: 8px; border-radius: 6px; border: 1px solid #3498DB;
+            background: white; font-size: 1rem; cursor: pointer;
+        }
+
+        .radio-options label {
+            display: block; padding: 12px; margin: 8px 0;
+            background: #fff; border: 1px solid #ddd; border-radius: 8px;
+            cursor: pointer; transition: background 0.2s;
+        }
+        .radio-options label:hover { background: #f0faff; border-color: var(--primary-dark-blue); }
+        .radio-options input { margin-right: 12px; transform: scale(1.2); }
+
+        /* BUTTONS */
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            padding-bottom: 40px;
+        }
+
+        .btn {
+            padding: 12px 30px; font-size: 1.1rem; border: none;
+            border-radius: 30px; cursor: pointer; font-weight: bold;
+            text-transform: uppercase; transition: transform 0.1s;
+        }
+        
+        .btn-next { background-color: var(--primary-dark-blue); color: white; }
+        .btn-prev { background-color: #95A5A6; color: white; }
+        .btn-check { background-color: var(--success-green); color: white; }
+        .btn-reset { background-color: #E67E22; color: white; }
+
+        .btn:hover { opacity: 0.9; }
+        .btn:active { transform: translateY(2px); }
+
+        /* GRADING */
+        .correct-border { border: 2px solid var(--success-green) !important; background-color: #e8f8f5 !important; }
+        .incorrect-border { border: 2px solid var(--error-red) !important; background-color: #fce4ec !important; }
+        
+        .result-box {
+            display: none; margin-top: 20px; background: white;
+            padding: 20px; border-radius: 12px; border: 4px solid var(--primary-dark-blue);
+            text-align: center;
+        }
+        
+        .feedback-text { font-weight: bold; font-size: 0.9rem; margin-top: 5px; }
+        .feedback-text.correct { color: var(--success-green); }
+        .feedback-text.incorrect { color: var(--error-red); }
+
+        /* PROGRESS BAR */
+        .progress-container {
+            width: 100%; background-color: #e0e0e0; height: 10px; border-radius: 5px; margin-bottom: 20px;
+        }
+        .progress-bar {
+            height: 100%; background-color: var(--success-green); width: 50%; border-radius: 5px; transition: width 0.3s;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Interactive Worksheet</h1>
+        <h2>Unit 8: Ethnic Groups in Vietnam - Lesson 1</h2>
+        
+        <div class="student-info">
+            <div class="input-group">
+                <label>Name:</label>
+                <input type="text" id="studentName">
+            </div>
+            <div class="input-group">
+                <label>Class:</label>
+                <input type="text" id="className">
+            </div>
+        </div>
+    </header>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <form id="quizForm" onsubmit="return false;">
+
+        <!-- ================= PAGE 1 ================= -->
+        <div class="page active" id="page1">
+            
+            <!-- SECTION A -->
+            <section>
+                <div class="section-title">SECTION A: VOCABULARY (2.0 pts)</div>
+                <p class="instruction">Click a word, then click the box under the matching picture to place it.</p>
+
+                <div class="word-bank" id="wordBank">
+                    <div class="draggable" data-word="embroidery">embroidery</div>
+                    <div class="draggable" data-word="basket">basket</div>
+                    <div class="draggable" data-word="pottery">pottery</div>
+                    <div class="draggable" data-word="headscarf">headscarf</div>
+                    <div class="draggable" data-word="cloth">cloth</div>
+                </div>
+
+                <div class="gallery-grid">
+                    <!-- 1. Embroidery -->
+                    <div class="gallery-item">
+                        <div class="img-placeholder" style="background: #E8DAEF;">
+                            <svg viewBox="0 0 100 100" fill="none" stroke="#8E44AD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="50" cy="50" r="40" stroke="#5B2C6F" stroke-width="4"/>
+                                <circle cx="50" cy="50" r="36" stroke="#D2B4DE" stroke-width="2"/>
+                                <rect x="45" y="4" width="10" height="6" fill="#F1C40F" stroke="none"/>
+                                <path d="M50 50 Q60 30 50 20 Q40 30 50 50" fill="#E74C3C" stroke="none"/>
+                                <path d="M50 50 Q70 40 80 50 Q70 60 50 50" fill="#E74C3C" stroke="none"/>
+                                <path d="M50 50 Q60 70 50 80 Q40 70 50 50" fill="#E74C3C" stroke="none"/>
+                                <path d="M50 50 Q30 60 20 50 Q30 40 50 50" fill="#E74C3C" stroke="none"/>
+                                <circle cx="50" cy="50" r="5" fill="#F39C12"/>
+                                <line x1="70" y1="20" x2="60" y2="40" stroke="#95A5A6" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <span>Picture 1</span>
+                        <div class="dropzone" data-correct="embroidery" id="drop1"></div>
+                        <div class="feedback-anchor"></div>
+                    </div>
+
+                    <!-- 2. Basket -->
+                    <div class="gallery-item">
+                        <div class="img-placeholder" style="background: #F9E79F;">
+                            <svg viewBox="0 0 100 100" fill="none" stroke="#D35400" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 40 L30 90 H70 L80 40 Z" fill="#F5CBA7"/>
+                                <ellipse cx="50" cy="40" rx="30" ry="10" fill="#E67E22"/>
+                                <line x1="35" y1="50" x2="65" y2="80" stroke="#A04000"/>
+                                <line x1="45" y1="50" x2="75" y2="80" stroke="#A04000"/>
+                                <line x1="65" y1="50" x2="35" y2="80" stroke="#A04000"/>
+                                <line x1="55" y1="50" x2="25" y2="80" stroke="#A04000"/>
+                                <path d="M25 40 Q50 5 75 40" stroke="#A04000" stroke-width="4" fill="none"/>
+                            </svg>
+                        </div>
+                        <span>Picture 2</span>
+                        <div class="dropzone" data-correct="basket" id="drop2"></div>
+                        <div class="feedback-anchor"></div>
+                    </div>
+
+                    <!-- 3. Cloth -->
+                    <div class="gallery-item">
+                        <div class="img-placeholder" style="background: #A9DFBF;">
+                            <svg viewBox="0 0 100 100" fill="none" stroke="none">
+                                <path d="M20 20 H80 L90 30 V80 L80 90 H20 L10 80 V30 Z" fill="#2ECC71"/>
+                                <path d="M20 20 L10 30 M80 20 L90 30 M20 90 L10 80 M80 90 L90 80" stroke="#145A32" stroke-width="2"/>
+                                <rect x="25" y="30" width="50" height="10" fill="#F1C40F"/>
+                                <path d="M25 50 L35 60 L45 50 L55 60 L65 50 L75 60" stroke="#C0392B" stroke-width="3" fill="none"/>
+                                <rect x="25" y="70" width="50" height="10" fill="#3498DB"/>
+                                <path d="M75 25 Q85 55 75 85" stroke="#1E8449" stroke-width="2" fill="none" opacity="0.5"/>
+                            </svg>
+                        </div>
+                        <span>Picture 3</span>
+                        <div class="dropzone" data-correct="cloth" id="drop3"></div>
+                        <div class="feedback-anchor"></div>
+                    </div>
+
+                    <!-- 4. Pottery -->
+                    <div class="gallery-item">
+                        <div class="img-placeholder" style="background: #D7BDE2;">
+                            <svg viewBox="0 0 100 100" fill="none" stroke="#5B2C6F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M35 15 H65 L70 25 Q80 45 70 65 Q65 85 50 90 Q35 85 30 65 Q20 45 30 25 Z" fill="#D2B4DE"/>
+                                <ellipse cx="50" cy="15" rx="15" ry="5" fill="#AF7AC5"/>
+                                <path d="M30 35 Q50 45 70 35" stroke="#fff"/>
+                                <path d="M25 55 Q50 65 75 55" stroke="#fff"/>
+                                <path d="M35 75 Q50 80 65 75" stroke="#fff"/>
+                            </svg>
+                        </div>
+                        <span>Picture 4</span>
+                        <div class="dropzone" data-correct="pottery" id="drop4"></div>
+                        <div class="feedback-anchor"></div>
+                    </div>
+
+                    <!-- 5. Headscarf -->
+                    <div class="gallery-item">
+                        <div class="img-placeholder" style="background: #F5B7B1;">
+                            <svg viewBox="0 0 100 100" fill="none" stroke="#C0392B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M35 50 Q35 80 50 90 Q65 80 65 50" fill="#FADBD8" stroke="none"/>
+                                <path d="M25 40 Q50 10 75 40 L70 55 Q50 35 30 55 Z" fill="#E74C3C"/>
+                                <path d="M75 40 Q85 50 80 70 L70 60" fill="#C0392B"/>
+                                <circle cx="40" cy="30" r="3" fill="#fff" stroke="none"/>
+                                <circle cx="50" cy="25" r="3" fill="#fff" stroke="none"/>
+                                <circle cx="60" cy="30" r="3" fill="#fff" stroke="none"/>
+                                <path d="M42 70 Q50 75 58 70" stroke="#E67E22" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <span>Picture 5</span>
+                        <div class="dropzone" data-correct="headscarf" id="drop5"></div>
+                        <div class="feedback-anchor"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION B -->
+            <section>
+                <div class="section-title">SECTION B: MATCHING (2.0 pts)</div>
+                <p class="instruction">Match the information about the Chăm people.</p>
+
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                    <div>
+                        <div class="match-row">
+                            <span>1. Live mainly in</span>
+                            <select class="match-select" id="match1" data-correct="A">
+                                <option value="">-- Select --</option>
+                                <option value="A">A</option><option value="B">B</option>
+                                <option value="C">C</option><option value="D">D</option>
+                            </select>
+                        </div>
+                        <div class="feedback-anchor" id="fb-match1"></div>
+
+                        <div class="match-row">
+                            <span>2. Famous for</span>
+                            <select class="match-select" id="match2" data-correct="B">
+                                <option value="">-- Select --</option>
+                                <option value="A">A</option><option value="B">B</option>
+                                <option value="C">C</option><option value="D">D</option>
+                            </select>
+                        </div>
+                        <div class="feedback-anchor" id="fb-match2"></div>
+
+                        <div class="match-row">
+                            <span>3. Women wear</span>
+                            <select class="match-select" id="match3" data-correct="C">
+                                <option value="">-- Select --</option>
+                                <option value="A">A</option><option value="B">B</option>
+                                <option value="C">C</option><option value="D">D</option>
+                            </select>
+                        </div>
+                        <div class="feedback-anchor" id="fb-match3"></div>
+
+                        <div class="match-row">
+                            <span>4. Men wear</span>
+                            <select class="match-select" id="match4" data-correct="D">
+                                <option value="">-- Select --</option>
+                                <option value="A">A</option><option value="B">B</option>
+                                <option value="C">C</option><option value="D">D</option>
+                            </select>
+                        </div>
+                        <div class="feedback-anchor" id="fb-match4"></div>
+                    </div>
+
+                    <div style="background: #EAF2F8; padding: 15px; border-radius: 8px;">
+                        <p style="margin-top:0; color:#2980B9; font-weight:bold;">OPTIONS:</p>
+                        <p><strong>A.</strong> Central & Southern Vietnam</p>
+                        <p><strong>B.</strong> pottery</p>
+                        <p><strong>C.</strong> long skirts</p>
+                        <p><strong>D.</strong> shirts</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="nav-buttons">
+                <button type="button" class="btn btn-next" onclick="changePage(2)">Next Page ➜</button>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 2 ================= -->
+        <div class="page" id="page2">
+            
+            <!-- READING PASSAGE -->
+            <div class="reading-box">
+                <div class="reading-title">Reading Passage: The Chăm People</div>
+                <p>The Chăm are an ethnic group in Vietnam. Their population is about 180,000 people (2019). They mainly live in Central and Southern Vietnam, in provinces such as Ninh Thuận and An Giang.</p>
+                <p>The Chăm are very talented at making crafts. The Chăm in Ninh Thuận are especially famous for their pottery products. They make everything by hand. The Chăm women make pottery, and the men help them by collecting wood.</p>
+                <p>The Chăm in An Giang, on the other hand, make beautiful cloth. The cloth has traditional patterns such as squares, clouds, flowers, etc.</p>
+                <p>The Chăm wear simple but pretty clothes. Both men and women wear long skirts with shirts.</p>
+            </div>
+
+            <!-- SECTION C -->
+            <section>
+                <div class="section-title">SECTION C: MULTIPLE CHOICE (2.0 pts)</div>
+                <p class="instruction">Read the passage above and choose the correct answer.</p>
+                
+                <div class="question-block" style="margin-bottom:20px;">
+                    <p><strong>Question 1:</strong> What is the main topic of the reading passage?</p>
+                    <div class="radio-options" id="q_mc1">
+                        <label><input type="radio" name="mcq1" value="A"> A. Population</label>
+                        <label><input type="radio" name="mcq1" value="B"> B. Traditional clothes and crafts</label>
+                        <label><input type="radio" name="mcq1" value="C"> C. Food</label>
+                    </div>
+                    <div class="feedback-anchor" id="fb-mcq1"></div>
+                </div>
+
+                <div class="question-block">
+                    <p><strong>Question 2:</strong> Where do the Chăm people mainly live?</p>
+                    <div class="radio-options" id="q_mc2">
+                        <label><input type="radio" name="mcq2" value="A"> A. Northern Vietnam</label>
+                        <label><input type="radio" name="mcq2" value="B"> B. Central and Southern Vietnam</label>
+                        <label><input type="radio" name="mcq2" value="C"> C. Only in An Giang</label>
+                    </div>
+                    <div class="feedback-anchor" id="fb-mcq2"></div>
+                </div>
+            </section>
+
+            <!-- SECTION D -->
+            <section>
+                <div class="section-title">SECTION D: TRUE / FALSE (2.0 pts)</div>
+                <p class="instruction">Based on the reading passage, choose True or False.</p>
+
+                <div style="background:#fff; padding:15px; border-radius:8px; border:1px solid #eee; margin-bottom:15px;">
+                    <p style="margin-top:0;"><strong>1.</strong> The Chăm people mainly live in Northern Vietnam.</p>
+                    <div class="radio-options" style="display: flex; gap: 30px;">
+                        <label style="flex:1; text-align:center;"><input type="radio" name="tf1" value="True"> True</label>
+                        <label style="flex:1; text-align:center;"><input type="radio" name="tf1" value="False"> False</label>
+                    </div>
+                    <div class="feedback-anchor" id="fb-tf1"></div>
+                </div>
+
+                <div style="background:#fff; padding:15px; border-radius:8px; border:1px solid #eee;">
+                    <p style="margin-top:0;"><strong>2.</strong> Chăm women make pottery by hand.</p>
+                    <div class="radio-options" style="display: flex; gap: 30px;">
+                        <label style="flex:1; text-align:center;"><input type="radio" name="tf2" value="True"> True</label>
+                        <label style="flex:1; text-align:center;"><input type="radio" name="tf2" value="False"> False</label>
+                    </div>
+                    <div class="feedback-anchor" id="fb-tf2"></div>
+                </div>
+            </section>
+
+            <!-- SECTION E -->
+            <section>
+                <div class="section-title">SECTION E: ARTICLES (2.0 pts)</div>
+                <p class="instruction">Fill in the blanks with "a", "an", or "the".</p>
+                
+                <div style="background: #FFF9C4; padding: 20px; border-radius: 10px; text-align: center; border: 1px solid #FBC02D; font-size: 1.1rem;">
+                    "I bought <input type="text" id="art1" style="border:none; border-bottom:2px solid #555; width:50px; text-align:center; background:transparent; font-weight:bold;" maxlength="3"> silver necklace from <input type="text" id="art2" style="border:none; border-bottom:2px solid #555; width:50px; text-align:center; background:transparent; font-weight:bold;" maxlength="3"> ethnic market."
+                </div>
+                <div class="feedback-anchor" id="fb-art" style="text-align:center; margin-top:10px;"></div>
+            </section>
+
+            <div class="nav-buttons">
+                <button type="button" class="btn btn-prev" onclick="changePage(1)">⬅ Previous</button>
+                <button type="button" class="btn btn-check" onclick="checkAnswers()">CHẤM ĐIỂM (SUBMIT)</button>
+                <button type="button" class="btn btn-reset" onclick="resetForm()">LÀM LẠI (RESET)</button>
+            </div>
+
+            <div class="result-box" id="resultBox">
+                <div class="score-display" id="scoreDisplay">0 / 10</div>
+                <div class="feedback-msg" id="feedbackMsg"></div>
+                <div id="correctCount"></div>
+            </div>
+        </div>
+
+    </form>
+</div>
+
+<script>
+    /* --- PAGE NAVIGATION --- */
+    function changePage(pageNum) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(`page${pageNum}`).classList.add('active');
+        
+        // Update Progress Bar
+        const bar = document.getElementById('progressBar');
+        bar.style.width = pageNum === 1 ? '50%' : '100%';
+        
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* --- DRAG DROP --- */
+    let selectedWord = null;
+    const wordBank = document.getElementById('wordBank');
+    
+    document.querySelectorAll('.draggable').forEach(word => {
+        word.addEventListener('click', () => {
+            document.querySelectorAll('.draggable').forEach(w => w.classList.remove('selected'));
+            selectedWord = word;
+            word.classList.add('selected');
+        });
+    });
+
+    document.querySelectorAll('.dropzone').forEach(zone => {
+        zone.addEventListener('click', () => {
+            if (selectedWord) {
+                if (zone.children.length > 0) wordBank.appendChild(zone.children[0]);
+                zone.appendChild(selectedWord);
+                selectedWord.classList.remove('selected');
+                selectedWord = null;
+            } else if (zone.children.length > 0) {
+                wordBank.appendChild(zone.children[0]);
+            }
+        });
+    });
+    
+    wordBank.addEventListener('click', (e) => {
+        if(e.target === wordBank && selectedWord) {
+             wordBank.appendChild(selectedWord);
+             selectedWord.classList.remove('selected');
+             selectedWord = null;
+        }
+    });
+
+    /* --- GRADING --- */
+    function checkAnswers() {
+        let totalScore = 0;
+        let correctCount = 0;
+        
+        // Clear styles
+        document.querySelectorAll('.correct-border, .incorrect-border').forEach(el => el.classList.remove('correct-border', 'incorrect-border'));
+        document.querySelectorAll('.feedback-text').forEach(el => el.remove());
+
+        // --- SECTION A (2.0 pts) ---
+        // 5 items, 0.4 each
+        document.querySelectorAll('.dropzone').forEach(zone => {
+            const correct = zone.dataset.correct;
+            const child = zone.children[0];
+            const fb = zone.nextElementSibling;
+            if (child && child.dataset.word === correct) {
+                totalScore += 0.4;
+                correctCount++;
+                zone.classList.add('correct-border');
+            } else {
+                zone.classList.add('incorrect-border');
+                showFeedback(fb, `Correct: ${correct}`, false);
+            }
+        });
+
+        // --- SECTION B (2.0 pts) ---
+        // 4 items, 0.5 each
+        for(let i=1; i<=4; i++) {
+            const sel = document.getElementById(`match${i}`);
+            const correct = sel.dataset.correct;
+            const fb = document.getElementById(`fb-match${i}`);
+            if(sel.value === correct) {
+                totalScore += 0.5;
+                correctCount++;
+                sel.classList.add('correct-border');
+            } else {
+                sel.classList.add('incorrect-border');
+                showFeedback(fb, `Correct: ${correct}`, false);
+            }
+        }
+
+        // --- SECTION C (2.0 pts) ---
+        // Q1 (1.0 pt)
+        const q1 = document.querySelector('input[name="mcq1"]:checked');
+        const fb1 = document.getElementById('fb-mcq1');
+        if(q1 && q1.value === "B") {
+            totalScore += 1.0; correctCount++;
+            document.getElementById('q_mc1').classList.add('correct-border');
+        } else {
+            document.getElementById('q_mc1').classList.add('incorrect-border');
+            showFeedback(fb1, "Correct: B. Traditional clothes and crafts", false);
+        }
+
+        // Q2 (1.0 pt)
+        const q2 = document.querySelector('input[name="mcq2"]:checked');
+        const fb2 = document.getElementById('fb-mcq2');
+        if(q2 && q2.value === "B") {
+            totalScore += 1.0; correctCount++;
+            document.getElementById('q_mc2').classList.add('correct-border');
+        } else {
+            document.getElementById('q_mc2').classList.add('incorrect-border');
+            showFeedback(fb2, "Correct: B. Central and Southern Vietnam", false);
+        }
+
+        // --- SECTION D (2.0 pts) ---
+        // Q1 (1.0 pt)
+        const tf1 = document.querySelector('input[name="tf1"]:checked');
+        const fbTF1 = document.getElementById('fb-tf1');
+        if(tf1 && tf1.value === "False") {
+            totalScore += 1.0; correctCount++;
+            fbTF1.parentElement.classList.add('correct-border');
+        } else {
+            fbTF1.parentElement.classList.add('incorrect-border');
+            showFeedback(fbTF1, "Correct: False (They live in Central & Southern)", false);
+        }
+
+        // Q2 (1.0 pt)
+        const tf2 = document.querySelector('input[name="tf2"]:checked');
+        const fbTF2 = document.getElementById('fb-tf2');
+        if(tf2 && tf2.value === "True") {
+            totalScore += 1.0; correctCount++;
+            fbTF2.parentElement.classList.add('correct-border');
+        } else {
+            fbTF2.parentElement.classList.add('incorrect-border');
+            showFeedback(fbTF2, "Correct: True", false);
+        }
+
+        // --- SECTION E (2.0 pts) ---
+        // 1.0 pt each
+        const art1 = document.getElementById('art1');
+        const art2 = document.getElementById('art2');
+        const fbArt = document.getElementById('fb-art');
+        let artFeedback = "";
+        let artWrong = false;
+
+        if(art1.value.trim().toLowerCase() === "a") {
+            totalScore += 1.0; correctCount++;
+            art1.classList.add('correct-border');
+        } else {
+            artWrong = true;
+            art1.classList.add('incorrect-border');
+            artFeedback += "1: a ";
+        }
+
+        if(art2.value.trim().toLowerCase() === "an") {
+            totalScore += 1.0; correctCount++;
+            art2.classList.add('correct-border');
+        } else {
+            artWrong = true;
+            art2.classList.add('incorrect-border');
+            artFeedback += "2: an";
+        }
+        if(artWrong) showFeedback(fbArt, `Correct: ${artFeedback}`, false);
+
+
+        // SHOW RESULT
+        totalScore = Math.min(Math.round(totalScore * 10) / 10, 10);
+        const resBox = document.getElementById('resultBox');
+        resBox.style.display = 'block';
+        document.getElementById('scoreDisplay').innerText = `Total Score: ${totalScore} / 10`;
+        
+        const fbMsg = document.getElementById('feedbackMsg');
+        if (totalScore >= 9) { fbMsg.innerText = "Xuất sắc! (Excellent!)"; fbMsg.style.color = "var(--success-green)"; }
+        else if (totalScore >= 7) { fbMsg.innerText = "Tốt! (Good!)"; fbMsg.style.color = "var(--primary-dark-blue)"; }
+        else if (totalScore >= 5) { fbMsg.innerText = "Cần cố gắng! (Keep trying!)"; fbMsg.style.color = "#F39C12"; }
+        else { fbMsg.innerText = "Làm lại nhé! (Try again!)"; fbMsg.style.color = "var(--error-red)"; }
+
+        resBox.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function showFeedback(el, text, success) {
+        const d = document.createElement('div');
+        d.className = success ? 'feedback-text correct' : 'feedback-text incorrect';
+        d.innerText = text;
+        el.appendChild(d);
+    }
+
+    function resetForm() {
+        document.getElementById('quizForm').reset();
+        document.querySelectorAll('.correct-border, .incorrect-border').forEach(el => el.classList.remove('correct-border', 'incorrect-border'));
+        document.querySelectorAll('.feedback-text').forEach(el => el.remove());
+        document.querySelectorAll('.draggable').forEach(d => {
+            document.getElementById('wordBank').appendChild(d);
+            d.classList.remove('selected');
+        });
+        document.getElementById('resultBox').style.display = 'none';
+        changePage(1);
+    }
+</script>
+
+</body>
+</html>
